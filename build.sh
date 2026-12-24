@@ -15,6 +15,8 @@ assert len(links) == 1
 link = links[0]
 page.delete_link(link)
 page.insert_link({'kind':fitz.LINK_URI,'from':link['from'],'uri':'https://mysupport-fpq1.onrender.com/contato.vcf'})
+if len(doc) > 1:
+    doc.delete_pages(from_page=1, to_page=len(doc)-1)
 doc.save('public/cartao.pdf')
 with open('public/contato.vcf','wb') as f:
     f.write(('\r\n'.join(['BEGIN:VCARD','VERSION:3.0','N:My Support;;;;','FN:My Support','ORG:My Support','TEL;TYPE=CELL,WORK:+5581979078435','URL:https://mysupport-fpq1.onrender.com','END:VCARD',''])).encode('utf-8'))
