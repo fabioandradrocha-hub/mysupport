@@ -14,7 +14,7 @@ links = [l for l in page.get_links() if l['from'].intersects(labels[0])]
 assert len(links) == 1
 link = links[0]
 page.delete_link(link)
-page.insert_link({'kind':fitz.LINK_URI,'from':link['from'],'uri':'https://mysupport-fpq1.onrender.com/contato.vcf'})
+page.insert_link({'kind':fitz.LINK_URI,'from':link['from'],'uri':'https://wa.me/5581979078435'})
 if len(doc) > 1:
     doc.delete_pages(from_page=1, to_page=len(doc)-1)
 doc.save('public/cartao.pdf')
