@@ -26,3 +26,17 @@ printf '%s\n' '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta nam
 cat > public/teste-contato.html <<'HTML'
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teste My Support</title><style>body{background:#101713;color:white;font:17px system-ui;max-width:440px;margin:40px auto;padding:20px}a{display:block;background:#08783e;color:white;padding:16px;border-radius:10px;text-decoration:none;margin:15px 0}p{line-height:1.5}</style><h1>My Support</h1><p>Teste de integração com contatos. O cartão oficial não foi alterado.</p><a href="/contato.vcf">Teste 1 — Abrir contato vCard</a><a href="intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/contact;S.name=My%20Support;S.phone=%2B5581979078435;end">Teste 2 — Agenda Android (Chrome)</a><p>O segundo teste é experimental e não funciona no iPhone. Se não abrir a agenda, use o primeiro. Nenhum contato é salvo sem confirmação.</p></html>
 HTML
+
+curl -fLsS 'https://drive.google.com/uc?export=download&id=1iYmSSLx-loOTGs_XtDyLnHzetQvQIMYa' -o capa-original
+PYTHONPATH=/tmp/mysupport-pdf python3 - <<'PY'
+import fitz
+p = fitz.Pixmap('capa-original')
+if p.alpha:
+    p = fitz.Pixmap(p, 0)
+if p.colorspace.n != 3:
+    p = fitz.Pixmap(fitz.csRGB, p)
+p.save('public/capa.jpg', jpg_quality=92)
+PY
+cat > public/index.html <<'HTML'
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Support | Especialista em reparos de iPhone</title><meta property="og:type" content="website"><meta property="og:url" content="https://mysupport-fpq1.onrender.com/"><meta property="og:title" content="My Support | Especialista em reparos de iPhone"><meta property="og:description" content="Reparo Delivery — Atendemos na sua casa ou buscamos o seu aparelho."><meta property="og:image" content="https://mysupport-fpq1.onrender.com/capa.jpg"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mysupport-fpq1.onrender.com/capa.jpg"></head><body><a href="cartao.pdf">Abrir cartão digital My Support</a><script>location.replace("cartao.pdf");</script></body></html>
+HTML
