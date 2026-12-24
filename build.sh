@@ -3,7 +3,7 @@ set -eu
 mkdir -p public
 curl -fLsS 'https://drive.google.com/uc?export=download&id=1O_YvAgUwpVmAJxDJW4YXQT-A1EBEvG_a' -o original.pdf
 [ "$(head -c 5 original.pdf)" = '%PDF-' ]
-python3 -m pip install --quiet --target /tmp/mysupport-pdf pymupdf==1.26.7
+python3 -m pip install --quiet --target /tmp/mysupport-pdf pymupdf==1.26.7 Pillow
 PYTHONPATH=/tmp/mysupport-pdf python3 - <<'PY'
 import fitz
 doc = fitz.open('original.pdf')
@@ -29,13 +29,9 @@ HTML
 
 curl -fLsS 'https://drive.google.com/uc?export=download&id=1iYmSSLx-loOTGs_XtDyLnHzetQvQIMYa' -o capa-original
 PYTHONPATH=/tmp/mysupport-pdf python3 - <<'PY'
-import fitz
-p = fitz.Pixmap('capa-original')
-if p.alpha:
-    p = fitz.Pixmap(p, 0)
-if p.colorspace.n != 3:
-    p = fitz.Pixmap(fitz.csRGB, p)
-p.save('public/capa.jpg', jpg_quality=92)
+from PIL import Image
+with Image.open('capa-original') as im:
+    im.convert('RGB').save('public/capa.jpg', quality=92)
 PY
 cat > public/index.html <<'HTML'
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Support | Especialista em reparos de iPhone</title><meta property="og:type" content="website"><meta property="og:url" content="https://mysupport-fpq1.onrender.com/"><meta property="og:title" content="My Support | Especialista em reparos de iPhone"><meta property="og:description" content="Reparo Delivery — Atendemos na sua casa ou buscamos o seu aparelho."><meta property="og:image" content="https://mysupport-fpq1.onrender.com/capa.jpg"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mysupport-fpq1.onrender.com/capa.jpg"></head><body><a href="cartao.pdf">Abrir cartão digital My Support</a><script>location.replace("cartao.pdf");</script></body></html>
