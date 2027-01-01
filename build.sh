@@ -36,3 +36,41 @@ PY
 cat > public/index.html <<'HTML'
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Support | Especialista em reparos de iPhone</title><meta property="og:type" content="website"><meta property="og:url" content="https://mysupport-fpq1.onrender.com/"><meta property="og:title" content="My Support | Especialista em reparos de iPhone"><meta property="og:description" content="Reparo Delivery — Atendemos na sua casa ou buscamos o seu aparelho."><meta property="og:image" content="https://mysupport-fpq1.onrender.com/capa.jpg"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mysupport-fpq1.onrender.com/capa.jpg"></head><body><a href="cartao.pdf">Abrir cartão digital My Support</a><script>location.replace("cartao.pdf");</script></body></html>
 HTML
+
+cat > public/index.html <<'HTML'
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Support | Especialista em reparos de iPhone</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mysupport-fpq1.onrender.com/">
+<meta property="og:title" content="My Support | Especialista em reparos de iPhone">
+<meta property="og:description" content="Reparo Delivery — Atendemos na sua casa ou buscamos o seu aparelho.">
+<meta property="og:image" content="https://mysupport-fpq1.onrender.com/capa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mysupport-fpq1.onrender.com/capa.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#02120a;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:480px;margin:0 auto;padding:20px 18px 36px;text-align:center}
+img{width:100%;border-radius:14px;display:block}
+h1{margin:22px 0 6px;font-size:30px}p{margin:0 0 20px;color:#cfe8d8;line-height:1.45}
+a{display:block;background:#8cff00;color:#02120a;font-weight:700;font-size:18px;text-decoration:none;padding:16px 14px;border-radius:12px;margin:12px 0}
+a:active{opacity:.85}
+</style>
+</head>
+<body>
+<main>
+<img src="capa.jpg" alt="My Support — Especialista em reparos de iPhone">
+<h1>My Support</h1>
+<p>Especialista em reparos de iPhone<br>Jaboatão dos Guararapes e Recife – PE</p>
+<a href="cartao.pdf">Abrir cartão digital</a>
+<a href="https://wa.me/5581979078435">Conversar no WhatsApp</a>
+<a href="https://g.page/r/CfD9eP2Fb2e3EAI/review">Avalie no Google ⭐</a>
+<a href="contato.vcf">Salvar contato</a>
+</main>
+</body>
+</html>
+HTML
